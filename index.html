@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#c1272d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="English for All">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>English for All</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="stripes"></div>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <h1>English <span>for All</span></h1>
+    </div>
+    <div class="stats" id="statsBar" style="display:none;">
+      <div class="xp-pill" id="xpPill">0 XP</div>
+      <div class="stamp" id="levelStamp">—</div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="postcard">
+      <h2>¿Cuál es tu nivel de inglés?</h2>
+      <p>Haz una prueba corta de 15 preguntas para descubrir tu nivel, o elígelo tú mismo si ya lo sabes.</p>
+      <button class="big-btn" id="startPlacementBtn">Hacer la prueba de nivel</button>
+      <button class="ghost-btn" id="chooseLevelBtn">Elegir mi nivel manualmente</button>
+    </div>
+    <div class="postcard" id="continueCard" style="display:none;">
+      <h2>Seguir practicando</h2>
+      <p id="continueText"></p>
+      <button class="big-btn" id="continueBtn">Continuar práctica</button>
+    </div>
+  </div>
+
+  <!-- CHOOSE LEVEL -->
+  <div class="screen" id="screen-choose">
+    <div class="postcard">
+      <h2>Elige tu nivel</h2>
+      <p>Según el Marco Común Europeo de Referencia (MCER).</p>
+      <div class="level-grid" id="levelGrid"></div>
+      <button class="ghost-btn" id="backFromChooseBtn">Volver</button>
+    </div>
+  </div>
+
+  <!-- PLACEMENT TEST -->
+  <div class="screen" id="screen-placement">
+    <div class="postcard">
+      <div class="progress-bar"><div class="progress-fill" id="placementProgress"></div></div>
+      <div class="question-label" id="placementCounter">Pregunta 1 de 15</div>
+      <div class="question-text" id="placementQuestion"></div>
+      <div class="options" id="placementOptions"></div>
+    </div>
+  </div>
+
+  <!-- PLACEMENT RESULT -->
+  <div class="screen" id="screen-placement-result">
+    <div class="postcard result-hero">
+      <div class="stamp-big" id="resultLetter">—</div>
+      <h2 id="resultTitle">Tu nivel es...</h2>
+      <p id="resultDesc"></p>
+      <button class="big-btn" id="startPracticeFromResultBtn">Empezar a practicar</button>
+      <button class="ghost-btn" id="retakeBtn">Repetir la prueba</button>
+    </div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div class="screen" id="screen-practice">
+    <div class="postcard">
+      <div class="progress-bar"><div class="progress-fill" id="practiceProgress"></div></div>
+      <div class="question-label" id="practiceCounter">Ejercicio 1 de 6 · Nivel A1</div>
+      <div class="question-text" id="practiceQuestion"></div>
+      <div class="options" id="practiceOptions"></div>
+      <input type="text" class="fill-input" id="practiceFillInput" placeholder="Escribe tu respuesta" style="display:none;">
+      <button class="big-btn" id="checkFillBtn" style="display:none;">Comprobar</button>
+      <div class="feedback" id="practiceFeedback"></div>
+      <div class="nav-row" id="practiceNavRow" style="display:none;">
+        <button class="big-btn" id="nextExerciseBtn">Siguiente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRACTICE DONE -->
+  <div class="screen" id="screen-practice-done">
+    <div class="postcard result-hero">
+      <div class="stamp-big">✓</div>
+      <h2>Nivel completado</h2>
+      <p id="practiceDoneText"></p>
+      <button class="big-btn" id="repeatLevelBtn">Repetir este nivel</button>
+      <button class="ghost-btn" id="chooseAnotherBtn">Elegir otro nivel</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="questions.js" defer></script>
+<script src="storage.js" defer></script>
+<script src="app.js" defer></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

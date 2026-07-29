@@ -1,0 +1,19 @@
+{
+  "name": "English for All",
+  "short_name": "EFA",
+  "description": "Aprende inglés de forma dinámica: prueba de nivel y ejercicios interactivos.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1e2",
+  "theme_color": "#c1272d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
